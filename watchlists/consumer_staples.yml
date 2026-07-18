@@ -1,0 +1,15 @@
+name: consumer_staples
+description: US consumer staples watchlist for pairs screening
+tickers:
+  - PEP
+  - KO
+  - PG
+  - WMT
+  - COST
+  - MDLZ
+  - CL
+  - KMB
+  - GIS
+  - KHC
+  - SYY
+  - KR
