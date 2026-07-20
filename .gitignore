@@ -8,3 +8,6 @@ data/cache/*.csv
 .DS_Store
 .venv/
 venv/
+pairs_trading_*.png
+pairs_trading_*.md
+pairs_trading_*.html

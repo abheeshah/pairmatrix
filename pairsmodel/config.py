@@ -23,6 +23,8 @@ class EngineConfig:
     slippage_bps: float = 1.0  # extra slippage per leg on position change
     use_dollar_neutral: bool = True
     output_png: Path = Path("pairs_trading_performance.png")
+    output_report: Path = Path("pairs_trading_report.md")
+    write_report: bool = True
     cache_dir: Path = Path("data/cache")
     use_cache: bool = True
 

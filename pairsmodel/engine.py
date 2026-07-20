@@ -12,6 +12,7 @@ from pairsmodel.backtest.walkforward import (
 )
 from pairsmodel.config import EngineConfig, WalkForwardConfig
 from pairsmodel.data.loader import DataLoader
+from pairsmodel.report.artifact import write_report
 from pairsmodel.report.reporter import Reporter
 from pairsmodel.signals.spread import SpreadCalculator
 
@@ -38,6 +39,7 @@ class PairsTradingEngine:
         signal_df = self.calculator.compute(prices)
         coint = self.calculator.diagnose(prices)
 
+        folds = None
         if walk_forward:
             wf = WalkForwardBacktester(self.config, wf_config).run(prices)
             result = backtest_result_from_walkforward(wf, signal_df)
@@ -45,7 +47,8 @@ class PairsTradingEngine:
                 result, coint=coint, title="WALK-FORWARD OOS — PERFORMANCE SUMMARY"
             )
             print(f"  Folds completed: {wf.num_folds}")
-            for fold in wf.fold_summaries:
+            folds = list(wf.fold_summaries)
+            for fold in folds:
                 print(
                     f"    fold {fold['fold']}: "
                     f"{fold['test_start']}→{fold['test_end']}  "
@@ -58,5 +61,18 @@ class PairsTradingEngine:
             self.reporter.print_stats(result, coint=coint)
 
         self.reporter.save_plot(result, prices)
+
+        if self.config.write_report:
+            md_path, html_path = write_report(
+                self.config,
+                result,
+                coint=coint,
+                chart_path=self.config.output_png,
+                report_path=self.config.output_report,
+                walk_forward_folds=folds,
+            )
+            print(f"Report saved → {md_path}")
+            print(f"HTML report  → {html_path}")
+
         log.info("PairsTradingEngine finished.")
         return result
