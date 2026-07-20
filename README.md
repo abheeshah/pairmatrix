@@ -1,8 +1,8 @@
 # PairMatrix
 
-[CI](https://github.com/abheeshah/pairsmodel/actions/workflows/ci.yml)
-[License: MIT](LICENSE)
-[Python 3.9+](https://www.python.org/downloads/)
+[![CI](https://github.com/abheeshah/pairsmodel/actions/workflows/ci.yml/badge.svg)](https://github.com/abheeshah/pairsmodel/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 
 Statistical arbitrage **pairs trading** research engine: screen related stocks, backtest a mean-reversion spread, and write plain-language charts + reports.
 
